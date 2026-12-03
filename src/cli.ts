@@ -1,11 +1,19 @@
+import { existsSync, readFileSync } from "node:fs";
 import { Command } from "commander";
+
+// package.json is the single source of truth for the version. It is one level above
+// src/ when run from source and two levels above dist/src/ when run from the build.
+const packageJson = ["../package.json", "../../package.json"]
+  .map((path) => new URL(path, import.meta.url))
+  .find((url) => existsSync(url));
+const { version } = JSON.parse(readFileSync(packageJson as URL, "utf-8"));
 
 const program = new Command();
 
 program
   .name("driftclaw")
   .description("Environment version drift detection CLI")
-  .version("0.1.0")
+  .version(version)
   .option("-c, --config <path>", "path to config file")
   .option("-j, --json", "output as JSON")
   .option("-p, --plain", "plain output (default)")

@@ -1,10 +1,10 @@
 {
   "name": "driftclaw",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Environment version drift detection CLI",
   "type": "module",
-  "directories": {
-    "bin": "dist/bin"
+  "bin": {
+    "driftclaw": "dist/bin/driftclaw.js"
   },
   "scripts": {
     "cli": "tsx bin/driftclaw.ts",
