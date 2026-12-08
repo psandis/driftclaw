@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveVersion } from "../src/lib/resolver.js";
 import type { Environment, Service } from "../src/types.js";
 
@@ -53,7 +53,12 @@ describe("resolveVersion", () => {
       }),
     );
 
-    const service: Service = { name: "api", source: "http", path: "/health", field: "app.info.version" };
+    const service: Service = {
+      name: "api",
+      source: "http",
+      path: "/health",
+      field: "app.info.version",
+    };
     const result = await resolveVersion(env, service);
     expect(result.version).toBe("v3.0.0");
   });
@@ -75,7 +80,10 @@ describe("resolveVersion", () => {
   });
 
   it("handles git-tag with no tags", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve([]) }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve([]) }),
+    );
 
     const service: Service = { name: "web", source: "git-tag", repo: "psandis/web" };
     const result = await resolveVersion(env, service);

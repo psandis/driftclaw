@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { isValid, compare, driftLevel } from "../src/lib/semver.js";
+import { describe, expect, it } from "vitest";
+import { compare, driftLevel, isValid } from "../src/lib/semver.js";
 
 describe("semver utils", () => {
   describe("isValid", () => {

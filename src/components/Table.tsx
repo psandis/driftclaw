@@ -1,5 +1,4 @@
 import { Box, Text } from "ink";
-import React from "react";
 
 interface Column {
   key: string;
@@ -45,6 +44,7 @@ export function Table({ columns, rows, getCellStyle }: TableProps) {
 
       {/* Rows */}
       {rows.map((row, rowIdx) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: rows have no id and the list is static
         <Box key={`row-${rowIdx}`}>
           {columns.map((col, colIdx) => {
             const value = row[col.key] || "";

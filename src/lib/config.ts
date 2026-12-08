@@ -26,9 +26,7 @@ export function findConfigPath(explicit?: string): string {
     try {
       readFileSync(path);
       return path;
-    } catch {
-      continue;
-    }
+    } catch {}
   }
 
   throw new Error("No driftclaw.yaml found. Run `driftclaw init` to create one.");

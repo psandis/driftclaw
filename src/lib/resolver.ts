@@ -40,7 +40,10 @@ async function resolveHtmlMeta(env: Environment, service: Service): Promise<Reso
 
     const html = await response.text();
     const regex = new RegExp(`<meta[^>]*name=["']${pattern}["'][^>]*content=["']([^"']+)["']`, "i");
-    const altRegex = new RegExp(`<meta[^>]*content=["']([^"']+)["'][^>]*name=["']${pattern}["']`, "i");
+    const altRegex = new RegExp(
+      `<meta[^>]*content=["']([^"']+)["'][^>]*name=["']${pattern}["']`,
+      "i",
+    );
 
     const match = html.match(regex) || html.match(altRegex);
     if (!match) {
@@ -57,7 +60,12 @@ async function resolveHtmlMeta(env: Environment, service: Service): Promise<Reso
 
 async function resolveGitTag(_env: Environment, service: Service): Promise<ResolveResult> {
   if (!service.repo) {
-    return result("latest", service.name, null, "git-tag source requires 'repo' field (owner/name)");
+    return result(
+      "latest",
+      service.name,
+      null,
+      "git-tag source requires 'repo' field (owner/name)",
+    );
   }
 
   const url = `https://api.github.com/repos/${service.repo}/tags?per_page=10`;
@@ -218,10 +226,9 @@ async function fetchTags(
     "User-Agent": "driftclaw",
   };
 
-  const token = service.token || envTokenKeys.reduce<string | undefined>(
-    (found, key) => found || process.env[key],
-    undefined,
-  );
+  const token =
+    service.token ||
+    envTokenKeys.reduce<string | undefined>((found, key) => found || process.env[key], undefined);
   if (token) {
     headers.Authorization = `Bearer ${token}`;
   }

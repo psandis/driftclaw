@@ -1,7 +1,7 @@
-import { writeFileSync, unlinkSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { describe, it, expect, afterEach } from "vitest";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/lib/config.js";
 
 describe("loadConfig", () => {

@@ -1,9 +1,9 @@
 import { Box, Text } from "ink";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { computeDrift } from "../lib/drift.js";
 import { resolveAll } from "../lib/resolver.js";
 import type { Config, DriftResult } from "../types.js";
-import { Table, driftCellStyle } from "./Table.js";
+import { driftCellStyle, Table } from "./Table.js";
 
 interface VersionMatrixProps {
   config: Config;
@@ -14,6 +14,7 @@ export function VersionMatrix({ config, failOnDrift }: VersionMatrixProps) {
   const [results, setResults] = useState<DriftResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the check runs once per config, failOnDrift never changes while it runs
   useEffect(() => {
     resolveAll(config.environments, config.services)
       .then((resolved) => {

@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Box, Text, useApp, useInput } from "ink";
-import React, { useState } from "react";
+import { useState } from "react";
 import { stringify } from "yaml";
 
 type Step = "environments" | "services" | "confirm" | "done";
@@ -29,7 +29,7 @@ export function InitWizard() {
     "name",
   );
   const [currentName, setCurrentName] = useState("");
-  const [currentSource, setCurrentSource] = useState<"http" | "git-tag">("http");
+  const [_currentSource, setCurrentSource] = useState<"http" | "git-tag">("http");
 
   useInput((value, key) => {
     if (key.return) {

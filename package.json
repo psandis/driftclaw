@@ -1,6 +1,6 @@
 {
   "name": "driftclaw",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Environment version drift detection CLI",
   "type": "module",
   "bin": {
@@ -43,23 +43,23 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "dependencies": {
-    "chalk": "^5.4.1",
-    "commander": "^14.0.3",
-    "ink": "^6.0.0",
-    "react": "^19.2.4",
-    "semver": "^7.7.1",
-    "yaml": "^2.7.1"
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "semver": "^7.8.6",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.8",
-    "@types/node": "^22.13.14",
-    "@types/react": "^19.2.14",
-    "@types/semver": "^7.5.8",
-    "tsx": "^4.19.3",
-    "typescript": "^6.0.2",
-    "vitest": "^4.1.1"
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/semver": "^7.8.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

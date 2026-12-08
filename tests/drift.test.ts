@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import { computeDrift } from "../src/lib/drift.js";
 import type { ResolveResult } from "../src/types.js";
 

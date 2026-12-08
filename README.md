@@ -54,6 +54,8 @@ Summary: 3 services · 2 sync · 1 drift
 
 ## Install
 
+Requires Node.js 22.12 or newer.
+
 ```bash
 git clone https://github.com/psandis/driftclaw.git
 cd driftclaw

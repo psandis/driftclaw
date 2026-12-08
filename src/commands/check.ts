@@ -21,9 +21,7 @@ export async function runCheck(serviceName: string, options: Options) {
       return;
     }
     const envs = service.environments || config.environments;
-    const results = await Promise.all(
-      envs.map((env) => resolveVersion(env, service)),
-    );
+    const results = await Promise.all(envs.map((env) => resolveVersion(env, service)));
     console.log(JSON.stringify(results, null, 2));
     const versions = results.filter((r) => r.version).map((r) => r.version);
     if (options.failOnDrift && new Set(versions).size > 1) process.exitCode = 1;

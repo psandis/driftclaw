@@ -1,7 +1,7 @@
 import { Box, Text } from "ink";
-import React, { useEffect, useState } from "react";
-import { driftLevel } from "../lib/semver.js";
+import { useEffect, useState } from "react";
 import { resolveVersion } from "../lib/resolver.js";
+import { driftLevel } from "../lib/semver.js";
 import type { Config, ResolveResult } from "../types.js";
 
 interface ServiceCheckProps {
@@ -27,6 +27,7 @@ export function ServiceCheck({ config, serviceName, failOnDrift }: ServiceCheckP
       .then((res) => {
         setResults(res);
 
+        // biome-ignore lint/style/noNonNullAssertion: the filter above keeps only results that have a version
         const versions = res.filter((r) => r.version).map((r) => r.version!);
         const allSame = new Set(versions).size <= 1;
         if (failOnDrift && !allSame) {
@@ -46,6 +47,7 @@ export function ServiceCheck({ config, serviceName, failOnDrift }: ServiceCheckP
     return <Text dimColor>Checking {serviceName}...</Text>;
   }
 
+  // biome-ignore lint/style/noNonNullAssertion: the filter above keeps only results that have a version
   const versions = results.filter((r) => r.version).map((r) => r.version!);
   const allSame = new Set(versions).size <= 1;
 

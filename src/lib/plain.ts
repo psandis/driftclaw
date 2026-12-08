@@ -1,8 +1,9 @@
 import chalk from "chalk";
+import type { Config, DriftResult } from "../types.js";
 import { computeDrift } from "./drift.js";
 import { resolveAll } from "./resolver.js";
-import type { Config, DriftResult } from "../types.js";
 
+// biome-ignore lint/suspicious/noControlCharactersInRegex: ESC starts every ANSI color sequence that is removed here
 const ANSI_REGEX = /\u001B\[[0-9;]*m/g;
 
 function getAllEnvNames(config: Config): string[] {
@@ -77,6 +78,7 @@ export async function printServiceCheck(config: Config, serviceName: string): Pr
   ]);
   console.log(renderTable([chalk.dim("Environment"), chalk.dim("Version")], rows));
 
+  // biome-ignore lint/style/noNonNullAssertion: the filter above keeps only results that have a version
   const versions = results.filter((r) => r.version).map((r) => r.version!);
   const allSame = new Set(versions).size <= 1;
 
@@ -108,7 +110,11 @@ function colorStatus(result: DriftResult): string {
 }
 
 function renderDriftTable(results: DriftResult[], envNames: string[]): string {
-  const headers = [chalk.dim("Service"), ...envNames.map((name) => chalk.dim(name)), chalk.dim("Status")];
+  const headers = [
+    chalk.dim("Service"),
+    ...envNames.map((name) => chalk.dim(name)),
+    chalk.dim("Status"),
+  ];
   const rows = results.map((result) => [
     chalk.bold(result.service),
     ...envNames.map((env) => colorVersion(result.versions[env] || "—", result)),
@@ -143,9 +149,7 @@ function border(left: string, join: string, right: string, widths: number[]): st
 }
 
 function formatRow(cells: string[], widths: number[]): string {
-  return `│ ${cells
-    .map((cell, index) => padCell(cell, widths[index]))
-    .join(" │ ")} │`;
+  return `│ ${cells.map((cell, index) => padCell(cell, widths[index])).join(" │ ")} │`;
 }
 
 function padCell(value: string, width: number): string {

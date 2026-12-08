@@ -1,5 +1,5 @@
-import { driftLevel } from "./semver.js";
 import type { DriftLevel, DriftResult, DriftStatus, ResolveResult } from "../types.js";
+import { driftLevel } from "./semver.js";
 
 export function computeDrift(results: ResolveResult[]): DriftResult[] {
   const grouped = new Map<string, Record<string, string | null>>();
@@ -8,6 +8,7 @@ export function computeDrift(results: ResolveResult[]): DriftResult[] {
     if (!grouped.has(result.service)) {
       grouped.set(result.service, {});
     }
+    // biome-ignore lint/style/noNonNullAssertion: the group is created for every service before this lookup
     const versions = grouped.get(result.service)!;
     versions[result.environment] = result.version;
   }
